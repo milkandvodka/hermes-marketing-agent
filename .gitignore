@@ -1,0 +1,44 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+dist/
+build/
+site/
+*.egg-info/
+
+# Runtime state and generated data
+.hermes-runtime/
+*.log
+*.pid
+artifacts/raw/*
+!artifacts/raw/.gitkeep
+artifacts/runs/*
+!artifacts/runs/.gitkeep
+
+# Obsidian local UI state; content and reports remain tracked
+obsidian-vault/.obsidian/workspace.json
+obsidian-vault/.obsidian/workspace-mobile.json
+obsidian-vault/.obsidian/cache
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

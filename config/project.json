@@ -1,0 +1,224 @@
+{
+  "project_name": "CrowdWisdomTrading Hermes Marketing Agent",
+  "project_slug": "cwt-marketing",
+  "brand": {
+    "name": "CrowdWisdomTrading",
+    "website": "https://crowdwisdomtrading.com",
+    "facts": [
+      "The public website describes a research and decision-support product that aggregates selected trader and market-expert insights into concise market research.",
+      "The public website presents a free weekly market outlook, a paid plan with market signals and entry, stop, and target levels, and prediction-credit packs.",
+      "The product is decision support, not an automated trading robot or financial advice.",
+      "Publicly described user problems include signal overload, conflicting ideas, source-credibility uncertainty, and emotional trading.",
+      "Website testimonials are first-party claims and must not be presented as independently verified evidence."
+    ],
+    "risk_disclaimer": "Trading involves risk, and past or example analysis does not guarantee future results. This content is educational decision support, not financial advice."
+  },
+  "llm": {
+    "provider": "openai-compatible",
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-4.1-mini",
+    "api_mode": "chat_completions",
+    "context_length": 128000,
+    "max_output_tokens": 8192,
+    "temperature": 0.2,
+    "timeout_seconds": 120,
+    "max_retries": 3
+  },
+  "apify": {
+    "meta_ads": {
+      "actor_id": "curious_coder/facebook-ads-library-scraper",
+      "adapter": "facebook_ads_library_urls",
+      "options": {
+        "minimum_batch_size": 11,
+        "active_status": "active",
+        "ad_type": "all",
+        "search_type": "keyword_unordered",
+        "media_type": "all",
+        "scrape_ad_details": false,
+        "period": "last30d",
+        "sort_by": "impressions_desc"
+      }
+    },
+    "youtube": {
+      "actor_id": "streamers/youtube-scraper",
+      "adapter": "youtube_search"
+    },
+    "instagram": {
+      "actor_id": "apify/instagram-scraper",
+      "adapter": "instagram_profile_search"
+    },
+    "tiktok": {
+      "actor_id": "clockworks/free-tiktok-scraper",
+      "adapter": "tiktok_user_search"
+    },
+    "x": {
+      "actor_id": "apidojo/tweet-scraper",
+      "adapter": "x_top_search"
+    },
+    "website": {
+      "actor_id": "apify/website-content-crawler",
+      "adapter": "website_content"
+    },
+    "run_timeout_seconds": 300,
+    "poll_interval_seconds": 5
+  },
+  "marketing": {
+    "ad_keywords": [
+      "retail trading",
+      "stock market signals",
+      "trading newsletter",
+      "market analysis app"
+    ],
+    "influencer_queries": [
+      "retail trading",
+      "stock market education",
+      "day trading",
+      "swing trading"
+    ],
+    "trading_niche_terms": [
+      "stock trading",
+      "stock trader",
+      "stock market",
+      "stock",
+      "stocks",
+      "trader",
+      "investment",
+      "day trading",
+      "swing trading",
+      "trading platform",
+      "trading signal",
+      "trading strategy",
+      "trading education",
+      "market analysis",
+      "market research",
+      "financial market",
+      "financial analysis",
+      "trade idea",
+      "investing",
+      "investor",
+      "portfolio",
+      "etf",
+      "forex",
+      "crypto",
+      "options trading",
+      "futures trading"
+    ],
+    "influencer_min_followers": 200000,
+    "ad_lookback_days": 30,
+    "max_results_per_query": 30,
+    "default_country": "US",
+    "ad_selection_method": "Observable proxy score using active status, longevity, reported impressions or spend, creative variants, niche relevance, and record completeness. This is not conversion or ROAS data.",
+    "outreach_send_policy": "DRAFT ONLY. Human review and manual approval are mandatory.",
+    "ad_scoring": {
+      "active_points": 18,
+      "niche_term_points": 5,
+      "niche_points_cap": 15,
+      "longevity_points_cap": 25,
+      "longevity_days_cap": 30,
+      "impressions_multiplier": 4,
+      "impressions_points_cap": 25,
+      "spend_multiplier": 3,
+      "spend_points_cap": 15,
+      "variant_points": 2,
+      "variant_points_cap": 10,
+      "completeness_points": 1.75,
+      "total_points_cap": 100
+    },
+    "influencer_scoring": {
+      "audience_multiplier": 7,
+      "audience_points_cap": 45,
+      "relevance_points": 40,
+      "relevance_match_target": 4,
+      "contactability_points": 10,
+      "verification_points": 5
+    }
+  },
+  "paths": {
+    "artifacts": "artifacts",
+    "vault": "obsidian-vault",
+    "product_data_globs": [
+      "*.json"
+    ],
+    "ignored_product_files": [],
+    "prompt_directory": "config/prompts",
+    "python_executables": {
+      "nt": ".venv/Scripts/python.exe",
+      "posix": ".venv/bin/python"
+    }
+  },
+  "prompts": {
+    "files": {
+      "guardrails": "guardrails.txt",
+      "ad_analysis": "ad_analysis.txt",
+      "ad_script": "ad_script.txt",
+      "strategy": "strategy.txt",
+      "outreach": "outreach.txt",
+      "growth": "growth.txt"
+    },
+    "roles": {
+      "ad_analysis": "You are a direct-response advertising analyst.",
+      "ad_script": "You are a performance creative strategist and scriptwriter.",
+      "strategy": "You are the accountable marketing strategy manager.",
+      "outreach": "You specialize in respectful creator partnerships.",
+      "growth": "You are the growth experimentation and learning-loop agent."
+    }
+  },
+  "hermes": {
+    "provider": "custom",
+    "messaging_extra": "messaging",
+    "profiles": [
+      {
+        "name": "cwt-orchestrator",
+        "description": "Routes configured marketing work through native Kanban.",
+        "soul_file": "hermes/profiles/cwt-orchestrator/SOUL.md",
+        "messaging_enabled": true,
+        "enabled_plugins": [
+          "telegram-platform"
+        ]
+      },
+      {
+        "name": "cwt-strategy",
+        "description": "Marketing strategy, positioning, ICP, and competitor research.",
+        "soul_file": "hermes/profiles/cwt-strategy/SOUL.md",
+        "messaging_enabled": false,
+        "enabled_plugins": []
+      },
+      {
+        "name": "cwt-ads",
+        "description": "Ad intelligence, pain analysis, and compliant ad scripts.",
+        "soul_file": "hermes/profiles/cwt-ads/SOUL.md",
+        "messaging_enabled": false,
+        "enabled_plugins": []
+      },
+      {
+        "name": "cwt-influencers",
+        "description": "Influencer discovery and draft-only outreach.",
+        "soul_file": "hermes/profiles/cwt-influencers/SOUL.md",
+        "messaging_enabled": false,
+        "enabled_plugins": []
+      },
+      {
+        "name": "cwt-growth",
+        "description": "Growth experiments and verified marketing learning loops.",
+        "soul_file": "hermes/profiles/cwt-growth/SOUL.md",
+        "messaging_enabled": false,
+        "enabled_plugins": []
+      }
+    ],
+    "env_passthrough": [
+      "OPENAI_API_KEY",
+      "OPENAI_BASE_URL",
+      "OPENAI_MODEL",
+      "APIFY_TOKEN",
+      "TELEGRAM_BOT_TOKEN",
+      "TELEGRAM_ALLOWED_USERS",
+      "CWT_CONFIG_PATH"
+    ],
+    "messaging_env_variables": [
+      "TELEGRAM_BOT_TOKEN",
+      "TELEGRAM_ALLOWED_USERS"
+    ],
+    "skills_directory": "hermes/skills",
+    "kanban_file": "config/kanban.json"
+  }
+}

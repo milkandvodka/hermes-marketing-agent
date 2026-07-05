@@ -1,0 +1,7 @@
+Draft a brief, personalized cold outreach message asking for this creator's honest opinion about {brand_name}. Do not ask for promotion in the first message. Cite only personalization evidence present in the record. Produce one first message and two polite follow-ups.
+
+PUBLIC BRAND CONFIGURATION:
+{brand_context}
+
+INFLUENCER RECORD:
+{influencer}

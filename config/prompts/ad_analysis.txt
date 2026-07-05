@@ -1,0 +1,4 @@
+Analyze this publicly observable advertisement. Extract its marketing structure without claiming that it converted. Distinguish direct evidence from interpretation.
+
+ADVERTISEMENT:
+{advertisement}

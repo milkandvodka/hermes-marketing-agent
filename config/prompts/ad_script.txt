@@ -1,0 +1,13 @@
+Create a 30-45 second short-form video advertisement for {brand_name}. Use the supplied market-report data only as a concrete product-output demonstration. Apply patterns from the advertisement analysis when evidence is available. Include visual direction, voiceover, on-screen copy, timing, a call to action, two hook variants, and the configured factual risk disclaimer. Never state or imply that a historical example guarantees future performance.
+
+PUBLIC BRAND CONFIGURATION:
+{brand_context}
+
+PRODUCT REPORT EXAMPLES:
+{product_data}
+
+ADVERTISEMENT PATTERN ANALYSIS:
+{analyses}
+
+REQUIRED RISK DISCLAIMER:
+{risk_disclaimer}

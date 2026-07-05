@@ -1,0 +1,7 @@
+Develop a focused 90-day marketing strategy for {brand_name}. Separate facts, inferences, and assumptions. Include ideal customer profiles, positioning, value propositions, competitor landscape, channel priorities, week-by-week actions, metrics, and compliance risks. Treat competitors as hypotheses unless supplied evidence supports the claim.
+
+PUBLIC BRAND CONFIGURATION:
+{brand_context}
+
+COMPETITOR RESEARCH:
+{competitor_research}

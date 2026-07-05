@@ -1,0 +1,68 @@
+{
+  "max_runtime": "2h",
+  "tasks": [
+    {
+      "name": "strategy",
+      "title": "Create evidence-grounded marketing strategy",
+      "body": "Research competitors with source URLs, then use the configured CLI runner to create the strategy and knowledge-base report.",
+      "assignee": "cwt-strategy",
+      "skill": "cwt-marketing-strategy",
+      "idempotency_key": "assessment-strategy-v3",
+      "parents": []
+    },
+    {
+      "name": "ads",
+      "title": "Collect and rank advertisements in the configured lookback",
+      "body": "Use the configured CLI runner and Apify advertisement actor. Save selected advertisements and transparent score evidence to JSON.",
+      "assignee": "cwt-ads",
+      "skill": "cwt-ads-intelligence",
+      "idempotency_key": "assessment-ads-v3",
+      "parents": []
+    },
+    {
+      "name": "analysis",
+      "title": "Extract pains and concepts from selected advertisements",
+      "body": "Use the configured CLI runner and selected advertisement JSON handoff. Save structured pain, mechanism, proof, call-to-action, and compliance analysis.",
+      "assignee": "cwt-ads",
+      "skill": "cwt-ads-intelligence",
+      "idempotency_key": "assessment-ad-analysis-v3",
+      "parents": ["ads"]
+    },
+    {
+      "name": "creative",
+      "title": "Create an advertisement script grounded in supplied product data",
+      "body": "Use the configured CLI runner, selected patterns, and configured product data. Include scenes, variants, call to action, and risk disclaimer.",
+      "assignee": "cwt-ads",
+      "skill": "cwt-ads-intelligence",
+      "idempotency_key": "assessment-creative-v3",
+      "parents": ["analysis"]
+    },
+    {
+      "name": "influencers",
+      "title": "Find qualified trading influencers",
+      "body": "Use the configured CLI runner to search all configured platforms through Apify. Save qualified, deduplicated records to JSON using the configured audience threshold.",
+      "assignee": "cwt-influencers",
+      "skill": "cwt-influencer-outreach",
+      "idempotency_key": "assessment-influencers-v3",
+      "parents": []
+    },
+    {
+      "name": "outreach",
+      "title": "Draft personalized influencer cold outreach",
+      "body": "Use the configured CLI runner to create evidence-backed first messages and follow-ups. Preserve the configured draft-only policy.",
+      "assignee": "cwt-influencers",
+      "skill": "cwt-influencer-outreach",
+      "idempotency_key": "assessment-outreach-v3",
+      "parents": ["influencers"]
+    },
+    {
+      "name": "growth",
+      "title": "Define growth experiments and a learning loop",
+      "body": "Use the configured CLI runner to turn strategy and creative into falsifiable experiments and a knowledge-base learning workflow.",
+      "assignee": "cwt-growth",
+      "skill": "cwt-growth-learning-loop",
+      "idempotency_key": "assessment-growth-v3",
+      "parents": ["strategy", "creative"]
+    }
+  ]
+}

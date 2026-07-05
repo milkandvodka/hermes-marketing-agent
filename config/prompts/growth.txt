@@ -1,0 +1,7 @@
+Define five low-cost growth experiments for {brand_name}. Each experiment must include a falsifiable hypothesis, audience, one changed variable, control, primary metric, guardrail metric, sample-size or time-box rule, owner, and decision rule. Define a weekly measure-learn-update loop that writes verified lessons to the configured knowledge base and proposes skill changes for human approval.
+
+STRATEGY:
+{strategy}
+
+CREATIVE:
+{creative}
