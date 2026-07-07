@@ -172,6 +172,9 @@
         "description": "Routes configured marketing work through native Kanban.",
         "soul_file": "hermes/profiles/cwt-orchestrator/SOUL.md",
         "messaging_enabled": true,
+        "toolsets": [
+          "kanban"
+        ],
         "enabled_plugins": [
           "telegram-platform"
         ]

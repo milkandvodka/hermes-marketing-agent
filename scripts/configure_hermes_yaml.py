@@ -20,6 +20,11 @@ def main() -> None:
     llm = project["llm"]
     hermes = project["hermes"]
     skills_dir = (project_root / hermes["skills_directory"]).resolve()
+    profile_name = config_path.parent.name
+    profile_config = next(
+        (item for item in hermes["profiles"] if item["name"] == profile_name),
+        {},
+    )
 
     config = yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
     config["model"] = {
@@ -41,6 +46,9 @@ def main() -> None:
         **config.get("skills", {}),
         "external_dirs": [str(skills_dir)],
     }
+    profile_toolsets = profile_config.get("toolsets")
+    if profile_toolsets is not None:
+        config["toolsets"] = list(profile_toolsets)
     config_path.write_text(
         yaml.safe_dump(config, sort_keys=False, allow_unicode=True),
         encoding="utf-8",

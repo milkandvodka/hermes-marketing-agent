@@ -80,7 +80,7 @@ For the first private chat, send any message to the bot, then approve the displa
 
 ```powershell
 hermes -p cwt-orchestrator pairing list
-hermes -p cwt-orchestrator pairing approve <code>
+hermes -p cwt-orchestrator pairing approve telegram <code>
 ```
 
 After approval, keep the gateway running with `hermes -p cwt-orchestrator gateway run`. Ready Kanban
